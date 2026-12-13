@@ -1,0 +1,72 @@
+{
+  "$schema": "/etc/xdg/swaync/configSchema.json",
+  "ignore-gtk-theme": true,
+  "positionX": "right",
+  "positionY": "top",
+  "layer": "overlay",
+  "control-center-layer": "overlay",
+  "layer-shell": true,
+  "layer-shell-cover-screen": true,
+  "cssPriority": "user",
+  "control-center-margin-top": 6,
+  "control-center-margin-bottom": 10,
+  "control-center-margin-right": 10,
+  "control-center-margin-left": 10,
+  "control-center-exclusive-zone": false,
+  "notification-2fa-action": true,
+  "notification-inline-replies": false,
+  "notification-body-image-height": 100,
+  "notification-body-image-width": 200,
+  "timeout": 8,
+  "timeout-low": 5,
+  "timeout-critical": 0,
+  "fit-to-screen": false,
+  "relative-timestamps": true,
+  "control-center-width": 420,
+  "control-center-height": 650,
+  "notification-window-width": 420,
+  "keyboard-shortcuts": true,
+  "notification-grouping": true,
+  "image-visibility": "when-available",
+  "transition-time": 180,
+  "hide-on-clear": false,
+  "hide-on-action": true,
+  "text-empty": "No notifications",
+  "script-fail-notify": true,
+  "scripts": {
+    "focus-slack-on-action": {
+      "exec": "bash /home/marchall/.config/swaync/scripts/focus-slack-notification",
+      "body": "(?i)slack\\.com",
+      "run-on": "action"
+    }
+  },
+  "widgets": [
+    "title",
+    "menubar#controls",
+    "notifications"
+  ],
+  "widget-config": {
+    "notifications": {
+      "vexpand": true
+    },
+    "title": {
+      "text": "Notifications",
+      "clear-all-button": true,
+      "button-text": "Clear all"
+    },
+    "menubar#controls": {
+      "buttons#dnd": {
+        "position": "right",
+        "actions": [
+          {
+            "label": "󰂜",
+            "type": "toggle",
+            "active": false,
+            "command": "sh -c '[ \"$SWAYNC_TOGGLE_STATE\" = true ] && swaync-client --dnd-on || swaync-client --dnd-off'",
+            "update-command": "swaync-client --get-dnd"
+          }
+        ]
+      }
+    }
+  }
+}

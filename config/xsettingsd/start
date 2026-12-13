@@ -1,0 +1,5 @@
+#!/bin/sh
+# Prefer the distro package, with the user-local installation available on Kraken.
+PATH="/usr/bin:/bin:$HOME/.local/bin"
+export PATH
+exec xsettingsd --config="${XDG_CONFIG_HOME:-$HOME/.config}/xsettingsd/xsettingsd.conf"

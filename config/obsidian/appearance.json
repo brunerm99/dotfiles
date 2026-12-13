@@ -1,4 +1,7 @@
 {
   "cssTheme": "Workbench",
-  "theme": "system"
+  "theme": "system",
+  "interfaceFontFamily": "IBM Plex Serif",
+  "textFontFamily": "IBM Plex Serif",
+  "monospaceFontFamily": "IBM Plex Mono"
 }

@@ -1,2 +1,17 @@
 [global]
-    font = Maple Mono CN 8
+    font = IBM Plex Serif 11
+
+[urgency_low]
+    background = "#1e2c31"
+    foreground = "#8fa3ab"
+    frame_color = "#3d5058"
+
+[urgency_normal]
+    background = "#1e2c31"
+    foreground = "#d4d0cc"
+    frame_color = "#f07828"
+
+[urgency_critical]
+    background = "#1e2c31"
+    foreground = "#fc6255"
+    frame_color = "#fc6255"

@@ -47,9 +47,13 @@ local sym         = "/home/marchall/documents/sym/symbol-picker.sh"
 -------------------
 
 hl.on("hyprland.start", function()
+    hl.exec_cmd("/home/marchall/.config/workbench/session-start")
     hl.exec_cmd("/home/marchall/.config/workbench/taildrop-session-start")
-    hl.exec_cmd("waybar & hyprpaper & hyprsunset")
-    hl.exec_cmd("/home/marchall/.config/waybar/scripts/workspace-watch.py")
+    -- The bar is the Quickshell config in ~/.config/quickshell, which runs its
+    -- own workspace watcher. For the old top bar instead, start `waybar` and
+    -- `~/.config/waybar/scripts/workspace-watch.py` here.
+    hl.exec_cmd("qs & hyprpaper & hyprsunset")
+    hl.exec_cmd("hypridle")
 end)
 
 -------------------------------
@@ -73,8 +77,8 @@ hl.config({
         border_size = 2,
 
         col = {
-            active_border   = { colors = { "rgba(33ccffee)", "rgba(00ff99ee)" }, angle = 45 },
-            inactive_border = "rgba(595959aa)",
+            active_border   = { colors = { "rgba(f07828ee)" }, angle = 45 },
+            inactive_border = "rgba(3d5058aa)",
         },
 
         resize_on_border = false,
@@ -151,6 +155,7 @@ hl.config({
         force_default_wallpaper  = 0,
         disable_hyprland_logo    = false,
         disable_splash_rendering = true,
+        focus_on_activate        = true,
     },
 })
 
@@ -186,6 +191,155 @@ hl.device({
 
 local mainMod = "SUPER"
 
+-- Keep each workspace's dwindle tree alive while presenting its windows in
+-- Hyprland's native monocle layout. Unlike the old address-based group script,
+-- this always decides from the workspace's live layout, so the first toggle is
+-- never consumed by stale window state.
+local stateHome = os.getenv("XDG_STATE_HOME")
+if not stateHome or stateHome == "" then
+    stateHome = (os.getenv("HOME") or "/home/marchall") .. "/.local/state"
+end
+
+local workspaceLayoutStateDir = stateHome .. "/hypr"
+local workspaceLayoutStateFile = workspaceLayoutStateDir .. "/workspace-layouts.lua"
+local workspaceLayouts = {}
+workbench = workbench or {}
+
+do
+    local stateChunk = loadfile(workspaceLayoutStateFile, "t", {})
+    if stateChunk then
+        local loaded, savedLayouts = pcall(stateChunk)
+        if loaded and type(savedLayouts) == "table" then
+            workspaceLayouts = savedLayouts
+        end
+    end
+end
+
+for _, savedLayout in pairs(workspaceLayouts) do
+    if type(savedLayout) == "table"
+        and type(savedLayout.workspace) == "string"
+        and type(savedLayout.layout) == "string" then
+        -- Hyprland 0.57 rejects "name:<number>" selectors, so older state
+        -- entries for numbered workspaces must use the bare ID instead.
+        local numericId = savedLayout.workspace:match("^name:(%d+)$")
+        if numericId then
+            savedLayout.workspace = numericId
+        end
+        hl.workspace_rule({
+            workspace = savedLayout.workspace,
+            layout = savedLayout.layout,
+        })
+    end
+end
+
+local function activeWorkspace()
+    return hl.get_active_special_workspace() or hl.get_active_workspace()
+end
+
+local function workspaceSelector(workspace)
+    if workspace.special then
+        return tostring(workspace.name)
+    end
+    -- Numbered workspaces must be selected by ID: the workspace filter treats
+    -- "name:3" as an error and the rule would silently never match.
+    local id = tonumber(workspace.id)
+    if id and id > 0 then
+        return tostring(math.tointeger(id) or id)
+    end
+    return "name:" .. tostring(workspace.name)
+end
+
+-- hl.workspace_rule() does not re-evaluate layouts of existing workspaces at
+-- runtime. Re-setting general.layout schedules the layout refresh that does.
+local function refreshWorkspaceLayouts()
+    local defaultLayout = hl.get_config("general.layout")
+    if type(defaultLayout) ~= "string" or defaultLayout == "" then
+        defaultLayout = "dwindle"
+    end
+    hl.config({ general = { layout = defaultLayout } })
+end
+
+local function workspaceKey(workspace)
+    return tostring(workspace.id) .. ":" .. tostring(workspace.name)
+end
+
+local function persistWorkspaceLayouts()
+    os.execute("mkdir -p -- " .. string.format("%q", workspaceLayoutStateDir))
+
+    local temporaryFile = workspaceLayoutStateFile .. ".tmp"
+    local stateFile, openError = io.open(temporaryFile, "w")
+    if not stateFile then
+        print("Could not persist workspace layouts: " .. tostring(openError))
+        return
+    end
+
+    stateFile:write("return {\n")
+    for key, savedLayout in pairs(workspaceLayouts) do
+        stateFile:write(string.format(
+            "    [%q] = { workspace = %q, layout = %q, pre_stack_layout = %q },\n",
+            key,
+            savedLayout.workspace,
+            savedLayout.layout,
+            savedLayout.pre_stack_layout or ""
+        ))
+    end
+    stateFile:write("}\n")
+    stateFile:close()
+
+    local renamed, renameError = os.rename(temporaryFile, workspaceLayoutStateFile)
+    if not renamed then
+        print("Could not install workspace layout state: " .. tostring(renameError))
+    end
+end
+
+function workbench.toggleWorkspaceStack()
+    local workspace = activeWorkspace()
+    if not workspace then
+        return
+    end
+
+    local key = workspaceKey(workspace)
+    local selector = workspaceSelector(workspace)
+    local nextLayout
+    local preStackLayout
+
+    if workspace.tiled_layout == "monocle" then
+        local savedLayout = workspaceLayouts[key]
+        nextLayout = savedLayout and savedLayout.pre_stack_layout or "dwindle"
+        if not nextLayout or nextLayout == "" then
+            nextLayout = "dwindle"
+        end
+    else
+        preStackLayout = workspace.tiled_layout
+        nextLayout = "monocle"
+    end
+
+    workspaceLayouts[key] = {
+        workspace = selector,
+        layout = nextLayout,
+        pre_stack_layout = preStackLayout,
+    }
+    persistWorkspaceLayouts()
+
+    hl.workspace_rule({
+        workspace = selector,
+        layout = nextLayout,
+    })
+    refreshWorkspaceLayouts()
+    hl.exec_cmd("qs ipc call workspaces refresh; pkill -RTMIN+9 waybar")
+end
+
+function workbench.cycleStackOrGroup(direction)
+    local workspace = activeWorkspace()
+    if workspace and workspace.tiled_layout == "monocle" then
+        hl.dispatch(hl.dsp.layout(direction == "next" and "cyclenext" or "cycleprev"))
+    elseif direction == "next" then
+        hl.dispatch(hl.dsp.group.next())
+    else
+        hl.dispatch(hl.dsp.group.prev())
+    end
+end
+
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ action = "toggle" }))
@@ -197,7 +351,7 @@ hl.bind(mainMod .. " + O", hl.dsp.exec_cmd(sym))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + Z", hl.dsp.layout("togglesplit"))
 hl.bind(mainMod .. " + T", hl.dsp.group.toggle())
-hl.bind(mainMod .. " + space", hl.dsp.exec_cmd("/home/marchall/.config/hypr/scripts/toggle-workspace-layout"))
+hl.bind(mainMod .. " + space", workbench.toggleWorkspaceStack)
 hl.bind(mainMod .. " + U", hl.dsp.exec_cmd("/home/marchall/documents/small-scripts/power"))
 hl.bind(mainMod .. " + F3", hl.dsp.exec_cmd("pavucontrol -t 3"))
 
@@ -206,9 +360,13 @@ hl.bind(mainMod .. " + l", hl.dsp.focus({ direction = "l" }))
 hl.bind(mainMod .. " + h", hl.dsp.focus({ direction = "r" }))
 hl.bind(mainMod .. " + k", hl.dsp.focus({ direction = "u" }))
 hl.bind(mainMod .. " + j", hl.dsp.focus({ direction = "d" }))
-hl.bind(mainMod .. " + up", hl.dsp.group.next())
+hl.bind(mainMod .. " + up", function()
+    workbench.cycleStackOrGroup("next")
+end)
 hl.bind(mainMod .. " + SHIFT + t", hl.dsp.window.move({ out_of_group = true }))
-hl.bind(mainMod .. " + down", hl.dsp.group.prev())
+hl.bind(mainMod .. " + down", function()
+    workbench.cycleStackOrGroup("previous")
+end)
 hl.bind(mainMod .. " + SHIFT + k", hl.dsp.window.move({ direction = "u" }))
 hl.bind(mainMod .. " + SHIFT + j", hl.dsp.window.move({ direction = "d" }))
 hl.bind(mainMod .. " + SHIFT + h", hl.dsp.window.move({ direction = "l" }))
@@ -248,6 +406,7 @@ end
 
 hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("magic"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
+hl.bind(mainMod .. " + C", hl.dsp.workspace.toggle_special("calc"))
 
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
@@ -288,11 +447,23 @@ hl.window_rule({
     size  = { 700, 800 },
 })
 
+-- The calculator lives on a special workspace of its own. SUPER + C slides it
+-- into the bottom-right corner and back out; it is only hidden, never closed,
+-- so what was worked out is still there. The first press starts it.
+hl.workspace_rule({
+    workspace        = "special:calc",
+    on_created_empty = "gnome-calculator",
+    animation        = "slidefade 25%",
+})
+
 hl.window_rule({
-    name  = "calc-float",
-    match = { class = "^(org.gnome.Calculator)$" },
-    float = true,
-    size  = { 700, 800 },
+    name      = "calc-float",
+    match     = { class = "^(org.gnome.Calculator)$" },
+    float     = true,
+    size      = { 700, 800 },
+    -- Clear of the screen frame (8) and the outer gap (10).
+    move      = { "monitor_w-window_w-18", "monitor_h-window_h-18" },
+    workspace = "special:calc",
 })
 
 hl.window_rule({
@@ -416,6 +587,14 @@ hl.window_rule({
 hl.layer_rule({
     name = "waybar-blur",
     match = { namespace = "^waybar$" },
+    blur = true,
+    ignore_alpha = 0.5,
+})
+
+-- The shell is one full-screen layer; blur only where it draws its surface.
+hl.layer_rule({
+    name = "workbench-shell-blur",
+    match = { namespace = "^workbench-shell$" },
     blur = true,
     ignore_alpha = 0.5,
 })

@@ -29,15 +29,62 @@
     "custom/group-prev"
   ],
   "modules-center": [
-    "clock"
+    "clock",
+    "custom/notification"
   ],
   "modules-right": [
     "pulseaudio",
+    "custom/caffeine",
     "custom/brightness",
     "cpu",
     "bluetooth",
-    "network"
+    "network",
+    "image#tailscale",
+    "custom/appearance"
   ],
+  "custom/caffeine": {
+    "exec": "/home/marchall/.config/waybar/scripts/caffeine.py status",
+    "return-type": "json",
+    "interval": 30,
+    "signal": 10,
+    "format": "{text}",
+    "tooltip": false,
+    "on-click": "/home/marchall/.config/waybar/scripts/caffeine.py toggle"
+  },
+  "image#tailscale": {
+    "exec": "/home/marchall/.config/waybar/scripts/tailscale-panel.py image",
+    "size": 14,
+    "interval": 10,
+    "tooltip": true,
+    "on-click": "/home/marchall/.config/waybar/scripts/tailscale-panel.py panel"
+  },
+  "custom/appearance": {
+    "exec": "/home/marchall/.config/waybar/scripts/appearance.py status",
+    "return-type": "json",
+    "interval": 5,
+    "format": "{text}",
+    "tooltip": false,
+    "on-click": "/home/marchall/.config/waybar/scripts/appearance.py toggle"
+  },
+  "custom/notification": {
+    "tooltip": true,
+    "format": "{icon}",
+    "format-icons": {
+      "notification": "󱅫",
+      "none": "󰂜",
+      "dnd-notification": "󰂠",
+      "dnd-none": "󰊓",
+      "inhibited-notification": "󰂛",
+      "inhibited-none": "󰊑",
+      "dnd-inhibited-notification": "󰂛",
+      "dnd-inhibited-none": "󰊑"
+    },
+    "return-type": "json",
+    "exec-if": "command -v swaync-client",
+    "exec": "swaync-client -swb",
+    "on-click": "swaync-client -t -sw",
+    "escape": true
+  },
   "custom/ws-1": {
     "exec": "/home/marchall/.config/waybar/scripts/workspace-button.py 1",
     "return-type": "json",
@@ -223,7 +270,7 @@
     "hide-empty-text": true,
     "tooltip": false,
     "format": "{text}",
-    "on-click": "hyprctl dispatch 'hl.dsp.group.next()'"
+    "on-click": "hyprctl dispatch 'function() workbench.cycleStackOrGroup(\"next\") end'"
   },
   "custom/group-prev": {
     "exec": "/home/marchall/.config/waybar/scripts/group-button.py prev",
@@ -232,12 +279,12 @@
     "hide-empty-text": true,
     "tooltip": false,
     "format": "{text}",
-    "on-click": "hyprctl dispatch 'hl.dsp.group.prev()'"
+    "on-click": "hyprctl dispatch 'function() workbench.cycleStackOrGroup(\"previous\") end'"
   },
   "network": {
-    "format-wifi": "",
-    "format-ethernet": "",
-    "format-disconnected": "",
+    "format-wifi": "󰖩",
+    "format-ethernet": "󰈀",
+    "format-disconnected": "󰖪",
     "tooltip-format-disconnected": "Disconnected",
     "tooltip-format-wifi": "{essid} ({signalStrength}%) ",
     "tooltip-format-ethernet": "{ifname}",
@@ -250,7 +297,6 @@
     "format-disabled": "󰂲",
     "format-connected": "󰂯",
     "format-connected-battery": "󰂯",
-    "format-alt": "{device_alias} 󰂯",
     "tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
     "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}",
     "tooltip-format-enumerate-connected": "{device_alias}\n{device_address}",
@@ -307,25 +353,25 @@
     "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
     "tooltip-format": "Playing at {volume}%",
     "scroll-step": 5,
-    "format-muted": "",
+    "format-muted": "󰝟",
     "format-icons": {
       "default": [
-        "",
-        "",
-        ""
+        "󰕿",
+        "󰖀",
+        "󰕾"
       ]
     }
   },
   "custom/brightness": {
     "format": "{icon}",
-    "format-icons": " ",
+    "format-icons": "󰃟",
     "on-scroll-up": "/home/marchall/.local/share/bin/brightness-hypr inc 10",
     "on-scroll-down": "/home/marchall/.local/share/bin/brightness-hypr dec 10",
     "on-click": "/home/marchall/.local/share/bin/brightness-hypr night"
   },
   "cpu": {
     "interval": 5,
-    "format": "󰻠",
+    "format": "󰄧",
     "on-click": "env -u NO_COLOR ghostty --class=org.marchall.systui --title=systui -e /home/marchall/documents/systui/target/release/systui --plots=cpu,ram,gpu,temp"
   },
   "memory": {

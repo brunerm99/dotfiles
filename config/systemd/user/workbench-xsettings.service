@@ -1,0 +1,10 @@
+[Unit]
+Description=Workbench appearance for X11 and Electron applications
+
+[Service]
+ExecStart=%h/.config/xsettingsd/start
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,23 @@
+{
+  "appearanceTheme": "system",
+  "appearanceLightChromeTheme": {
+    "accent": "#f07828",
+    "accentSource": "custom",
+    "contrast": 60,
+    "ink": "#243239",
+    "surface": "#e8e0d8",
+    "opaqueWindows": true,
+    "fonts": {"ui": "IBM Plex Serif", "content": "IBM Plex Serif", "code": "IBM Plex Mono"},
+    "semanticColors": {"diffAdded": "#176032", "diffRemoved": "#9f332e", "skill": "#694497"}
+  },
+  "appearanceDarkChromeTheme": {
+    "accent": "#f07828",
+    "accentSource": "custom",
+    "contrast": 60,
+    "ink": "#d4d0cc",
+    "surface": "#1e2c31",
+    "opaqueWindows": true,
+    "fonts": {"ui": "IBM Plex Serif", "content": "IBM Plex Serif", "code": "IBM Plex Mono"},
+    "semanticColors": {"diffAdded": "#44d47a", "diffRemoved": "#fc6255", "skill": "#a87edb"}
+  }
+}

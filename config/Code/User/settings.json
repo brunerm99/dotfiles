@@ -1,6 +1,10 @@
 {
-  "workbench.colorTheme": "Sourcegraph Dark",
-  "editor.fontFamily": "'Maple Mono CN'",
+  "workbench.colorTheme": "Workbench Dark",
+  "workbench.preferredDarkColorTheme": "Workbench Dark",
+  "workbench.preferredLightColorTheme": "Workbench Light",
+  "window.autoDetectColorScheme": true,
+  "editor.fontFamily": "'IBM Plex Mono', monospace",
+  "terminal.integrated.fontFamily": "IBM Plex Mono",
   "editor.formatOnSave": true,
   "editor.codeActionsOnSave": {
     "source.organizeImports.ruff": "always",

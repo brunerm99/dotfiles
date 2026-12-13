@@ -1,0 +1,27 @@
+{
+  "name": "workbench-themes",
+  "displayName": "Workbench Themes",
+  "publisher": "workbench",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "description": "Workbench light and dark palettes with readable terminal and syntax colors.",
+  "contributes": {
+    "themes": [
+      {
+        "label": "Workbench Light",
+        "uiTheme": "vs",
+        "path": "./themes/light-color-theme.json"
+      },
+      {
+        "label": "Workbench Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/dark-color-theme.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+diff --git a/src/notification/notification.vala b/src/notification/notification.vala
+index 2cdbf97..832ba8f 100644
+--- a/src/notification/notification.vala
++++ b/src/notification/notification.vala
+@@ -215,7 +215,9 @@ namespace SwayNotificationCenter {
+             default_action.unmap.connect (() => default_action_in = false);
+ 
+             close_button.clicked.connect (() => {
+-                request_dismiss_notification (ClosedReasons.DISMISSED, false);
++                request_dismiss_notification (
++                    notification_type == NotificationType.FLOATING ? ClosedReasons.EXPIRED : ClosedReasons.DISMISSED,
++                    false);
+             });
+ 
+             motion_controller = new Gtk.EventControllerMotion ();
+@@ -232,7 +234,9 @@ namespace SwayNotificationCenter {
+ 
+             // Remove notification when it has been swiped
+             dismissible_widget.dismissed.connect (() => {
+-                request_dismiss_notification (ClosedReasons.DISMISSED, true);
++                request_dismiss_notification (
++                    notification_type == NotificationType.FLOATING ? ClosedReasons.EXPIRED : ClosedReasons.DISMISSED,
++                    true);
+             });
+ 
+             Gtk.EventControllerKey reply_key_controller = new Gtk.EventControllerKey ();

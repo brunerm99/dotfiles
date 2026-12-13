@@ -1,0 +1,50 @@
+/* Wofi loads CSS as data, so relative imports resolve against the launch cwd. */
+@import "/home/marchall/.config/wofi/colors.css";
+
+* {
+    font-family: "IBM Plex Serif", serif;
+    color: @foreground;
+    background-image: none;
+}
+
+window {
+    background-color: @background;
+    border: 1px solid @accent;
+}
+
+#outer-box, #inner-box, #scroll, #expander-box {
+    background-color: @background;
+}
+
+scrollbar, scrollbar trough {
+    background-color: @background;
+}
+
+scrollbar slider {
+    background-color: @muted;
+}
+
+#input {
+    background-color: @background;
+    color: @foreground;
+    caret-color: @accent;
+    border: 1px solid @muted;
+    box-shadow: none;
+}
+
+#input:focus {
+    border-color: @accent;
+}
+
+#input selection, #entry:selected {
+    background-color: @accent;
+    color: @background;
+}
+
+#entry {
+    background-color: transparent;
+}
+
+#entry:selected #text, #entry:selected image {
+    color: @background;
+}

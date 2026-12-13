@@ -1,8 +1,20 @@
+# Keep new windows independent if a long-running instance stops creating shells.
+gtk-single-instance = false
+
 # style
 
-font-family = "Maple Mono CN"
+font-family = "IBM Plex Mono"
 
-theme = light:KrakenLight,dark:KrakenDark
+theme = light:WorkbenchLight,dark:WorkbenchDark
+
+cursor-style = block
+cursor-style-blink = false
+cursor-opacity = 1
+adjust-cursor-thickness = 2
+unfocused-split-opacity = 1
+custom-shader = ~/.config/ghostty/shaders/workbench-focus.glsl
+custom-shader-animation = false
+shell-integration-features = no-cursor
 
 # keyboard
 

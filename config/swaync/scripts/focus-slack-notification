@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+# Let Chrome handle the notification action before selecting the Slack window.
+sleep 0.15
+
+slack_address=$(
+    hyprctl clients -j | jq -r '
+        [
+            .[]
+            | select(.mapped)
+            | select(.class | ascii_downcase == "google-chrome")
+            | select(.title | test("(^| - )Slack - Google Chrome$"; "i"))
+        ]
+        | sort_by(.focusHistoryID)
+        | .[0].address // empty
+    '
+)
+
+if [[ -n "$slack_address" ]]; then
+    hyprctl dispatch \
+        "hl.dsp.focus({ window = \"address:$slack_address\" })" \
+        >/dev/null
+fi

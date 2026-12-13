@@ -1,0 +1,8 @@
+@define-color background #1e2c31;
+@define-color foreground #d4d0cc;
+@define-color muted #8fa3ab;
+@define-color accent #f07828;
+@define-color active #f09050;
+@define-color warning #e0a050;
+@define-color critical #fc6255;
+@define-color good #44d47a;

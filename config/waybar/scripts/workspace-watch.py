@@ -4,6 +4,7 @@ import os
 import fcntl
 import socket
 import subprocess
+import sys
 import time
 
 
@@ -124,6 +125,23 @@ def write_state(active, workspaces, dirty):
     os.replace(tmp, path)
 
 
+def publish(active, workspaces, dirty):
+    """Hand the state to the bar: a line on stdout for a shell reading this
+    process (--stream), else the state file plus a signal for Waybar."""
+    if "--stream" not in sys.argv:
+        write_state(active, workspaces, dirty)
+        signal_waybar()
+        return
+
+    visible = set(workspaces)
+    marked = sorted(ws for ws in dirty if ws != active and 1 <= ws <= MAX_WORKSPACE)
+    state = {"active": active, "workspaces": sorted(visible | set(marked)), "dirty": marked}
+    try:
+        print(json.dumps(state, separators=(",", ":")), flush=True)
+    except BrokenPipeError:
+        os._exit(0)
+
+
 def signal_waybar():
     subprocess.run(
         ["pkill", "-RTMIN+9", "waybar"],
@@ -165,17 +183,18 @@ def socket_path():
 
 
 def main():
-    lock = acquire_lock()
-    if lock is None:
-        return 0
+    # One watcher feeds Waybar; a shell reading the stream runs its own.
+    if "--stream" not in sys.argv:
+        lock = acquire_lock()
+        if lock is None:
+            return 0
 
     dirty = load_dirty()
     clients = clients_by_address()
     active = active_workspace_id()
     active_address = active_window_address()
     workspaces = workspace_ids()
-    write_state(active, workspaces, dirty)
-    signal_waybar()
+    publish(active, workspaces, dirty)
 
     while True:
         path = socket_path()
@@ -252,8 +271,7 @@ def main():
                             changed = True
 
                         if changed:
-                            write_state(active, workspaces, dirty)
-                            signal_waybar()
+                            publish(active, workspaces, dirty)
 
         except Exception:
             time.sleep(1)

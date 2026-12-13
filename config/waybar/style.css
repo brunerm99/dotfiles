@@ -1,18 +1,11 @@
-@define-color background #111827;
-@define-color foreground #d8d3e6;
-@define-color muted #8b86a2;
-@define-color accent #1bc7c8;
-@define-color active #9789c8;
-@define-color warning #ffbe61;
-@define-color critical #f53c3c;
-@define-color good #26a65b;
+@import "colors.css";
 
 * {
   border: none;
   border-radius: 0;
   box-shadow: none;
   min-height: 0;
-  font-family: "CodeNewRoman Nerd Font Propo", "Maple Mono CN", "Symbols Nerd Font", monospace;
+  font-family: "IBM Plex Mono", "JetBrainsMono Nerd Font", monospace;
   font-size: 15px;
 }
 
@@ -53,6 +46,10 @@ tooltip {
 #battery,
 #pulseaudio,
 #custom-brightness,
+#custom-caffeine,
+#image,
+#custom-appearance,
+#custom-notification,
 #custom-group-next,
 #custom-group-prev,
 #cpu,
@@ -73,6 +70,10 @@ tooltip {
 #battery:hover,
 #pulseaudio:hover,
 #custom-brightness:hover,
+#custom-caffeine:hover,
+#image:hover,
+#custom-appearance:hover,
+#custom-notification:hover,
 #custom-group-next:hover,
 #custom-group-prev:hover,
 #cpu:hover,
@@ -80,6 +81,19 @@ tooltip {
 #temperature:hover {
   color: @accent;
   text-shadow: 0 0 2px alpha(@accent, 0.45);
+}
+
+#custom-notification.notification {
+  color: @accent;
+}
+
+#custom-notification.dnd-notification,
+#custom-notification.dnd-none,
+#custom-notification.inhibited-notification,
+#custom-notification.inhibited-none,
+#custom-notification.dnd-inhibited-notification,
+#custom-notification.dnd-inhibited-none {
+  color: @muted;
 }
 
 #workspaces {
@@ -213,20 +227,26 @@ tooltip {
   color: @muted;
 }
 
+/* Right-hand icons sit in identical slots so their centres land on an even grid. */
+#custom-caffeine,
+#custom-brightness,
+#cpu,
+#bluetooth,
+#network,
+#image,
+#custom-appearance {
+  margin: 0;
+  padding: 0;
+  min-width: 30px;
+}
+
 #pulseaudio {
-  min-width: 56px;
+  margin: 0;
+  padding: 0 8px;
 }
 
-#pulseaudio label {
-  min-width: 56px;
-}
-
-#bluetooth {
-  min-width: 18px;
-}
-
-#bluetooth label {
-  min-width: 18px;
+#custom-caffeine.on {
+  color: @accent;
 }
 
 #tray menu {

@@ -283,7 +283,7 @@ load_plugins {
     session-toggle
 }
 web_client {
-    font "monospace"
+    font "IBM Plex Mono"
 }
  
 // Use a simplified UI without special fonts (arrow glyphs)
