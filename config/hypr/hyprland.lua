@@ -470,7 +470,10 @@ hl.window_rule({
     name  = "mpv-float",
     match = { class = "^(mpv)$" },
     float = true,
-    size  = { 700, 800 },
+    -- No size here: mpv picks one that matches the video (autofit in
+    -- mpv.conf), and resizing by mouse keeps that shape.
+    center            = true,
+    keep_aspect_ratio = true,
 })
 
 hl.window_rule({
