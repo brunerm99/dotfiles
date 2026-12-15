@@ -48,7 +48,7 @@ Flow {
 
             IconImage {
                 anchors.centerIn: parent
-                implicitSize: 16
+                implicitSize: Theme.iconSize
                 source: entry.modelData.icon
             }
         }

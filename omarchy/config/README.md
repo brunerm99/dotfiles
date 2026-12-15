@@ -15,11 +15,13 @@ The left sidebar and frame come from `machine/kraken` at `88d2d8b`. Hyprland
 starts `quickshell/scripts/start-sidebar` once per session. It hides the
 Omarchy bar after the sidebar answers an IPC check. Omarchy still handles
 the launcher, clipboard, notifications, screen locking, OSD and power profiles.
+The sidebar, frame and popouts always use Workbench Light. The display panel’s
+dark mode switch controls the rest of the desktop.
 
 - **Super+Shift+Space** hides or restores the sidebar and frame.
 - **Super+Shift+C** and **Super+Ctrl+Alt+D** open the calendar. Click the
   globe to add cities. The clock starts with Odell's four saved cities.
-- Hover the display icon for brightness, warmth and Workbench dark mode.
+- Hover the display icon for brightness, warmth and system dark mode.
   Scroll the icon for hardware brightness, or click it for night light.
 - The battery panel shows charge, time remaining and profiles for the current
   power source. The coffee cup shares Omarchy's stay-awake and idle settings.

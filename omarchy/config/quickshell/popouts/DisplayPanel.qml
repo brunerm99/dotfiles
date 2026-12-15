@@ -103,11 +103,11 @@ Column {
     ActionRow {
         width: parent.width
         glyph: "\u{f0594}"
-        text: "Dark mode"
+        text: "System dark mode"
         onClicked: Appearance.toggle()
 
         Toggle {
-            on: Theme.dark
+            on: Appearance.dark
         }
     }
 }

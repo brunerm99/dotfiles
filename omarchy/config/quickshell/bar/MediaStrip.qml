@@ -36,7 +36,7 @@ Column {
                 anchors.fill: parent
                 visible: art.status !== Image.Ready
                 glyph: "\u{f075a}"
-                size: 15
+                size: Theme.iconSize
                 color: Theme.muted
             }
 
@@ -66,7 +66,7 @@ Column {
                 Icon {
                     anchors.fill: parent
                     glyph: "\u{f03e4}"
-                    size: 16
+                    size: Theme.iconSize
                     color: "white"
                 }
             }

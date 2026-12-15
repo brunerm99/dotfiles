@@ -40,9 +40,9 @@ Item {
             Rectangle {
                 required property int index
 
-                width: 4
-                height: 4
-                radius: 2
+                width: Math.floor((Theme.iconSize - 4) / 3)
+                height: width
+                radius: width / 2
                 color: touch.containsMouse ? Theme.accent : Tailscale.connected ? Theme.foreground : Theme.muted
                 opacity: Tailscale.connected ? root.lit[index] : 0.55
 
