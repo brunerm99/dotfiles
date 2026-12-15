@@ -1,0 +1,37 @@
+#!/bin/bash
+# Focus the window of a media player, switching workspace if it is elsewhere.
+#
+#   focus-player [-n] BUS_NAME [DESKTOP_ENTRY] [TRACK_TITLE]
+#
+# -n prints the window's address instead of focusing it.
+# Exits 1 if the player has no window.
+
+dry=false
+if [[ $1 == -n ]]; then
+    dry=true
+    shift
+fi
+name=$1
+entry=${2:-}
+title=${3:-}
+
+# The process that owns the player's bus name usually owns its window too.
+pid=$(busctl --user call org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus GetConnectionUnixProcessID s "$name" 2>/dev/null | awk '{print $2}')
+
+# Windows of that process or, failing that, windows whose class is the player's
+# desktop entry. A browser has several: take the one titled after the track,
+# or else the one used most recently.
+address=$(hyprctl clients -j | jq -r --argjson pid "${pid:-0}" --arg entry "$entry" --arg title "$title" '
+    def named: ascii_downcase == ($entry | ascii_downcase);
+    ([.[] | select(.pid == $pid)] | select(length > 0))
+    // [.[] | select($entry != "" and ((.class | named) or (.initialClass | named)))]
+    | sort_by(.focusHistoryID)
+    | (map(select($title != "" and (.title | contains($title)))) + .)
+    | .[0].address // empty')
+
+[[ -n $address ]] || exit 1
+if $dry; then
+    echo "$address"
+else
+    hyprctl dispatch "hl.dsp.focus({ window = \"address:$address\" })" > /dev/null
+fi

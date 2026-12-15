@@ -7,13 +7,52 @@ the touchpad name and plugin IDs are machine-specific.
 Includes Ghostty tabs and bindings, Hyprland shortcuts and input preferences,
 Fish functions, the native-package Neovim setup from the Kraken machine,
 Workbench app settings, and customized appearance, clock, menu, and workspace
-plugins. Neovim loads the active Workbench palette and follows live Light/Dark
-theme changes. The appearance button at the right of the bar switches the whole
-Omarchy session between Workbench Light and Workbench Dark while preserving the
-current wallpaper. The
-theme-set hook keeps the custom GTK 3 overlay on the matching Workbench mode.
-The calendar's W key opens a day view; Google
-event synchronization is not implemented yet and requires OAuth setup.
+plugins. Neovim and the GTK 3 overlay follow the active Workbench palette.
+
+## Odell sidebar
+
+The left sidebar and frame come from `machine/kraken` at `88d2d8b`. Hyprland
+starts `quickshell/scripts/start-sidebar` once per session. It hides the
+Omarchy bar after the sidebar answers an IPC check. Omarchy still handles
+the launcher, clipboard, notifications, screen locking, OSD and power profiles.
+
+- **Super+Shift+Space** hides or restores the sidebar and frame.
+- **Super+Shift+C** and **Super+Ctrl+Alt+D** open the calendar. Click the
+  globe to add cities. The clock starts with Odell's four saved cities.
+- Hover the display icon for brightness, warmth and Workbench dark mode.
+  Scroll the icon for hardware brightness, or click it for night light.
+- The battery panel shows charge, time remaining and profiles for the current
+  power source. The coffee cup shares Omarchy's stay-awake and idle settings.
+- The bell shows the tray and recent notifications. Right-click it for Do Not
+  Disturb. Notification actions stay on Omarchy's own popups.
+
+For a fresh Odell setup, run these commands from `omarchy/config` with the
+Omarchy desktop, Workbench themes, IBM Plex, JetBrainsMono Nerd Font and
+`uv` installed. Merge any local Hyprland edits first.
+
+```sh
+uv venv --python /usr/bin/python ~/.local/share/workbench-sidebar
+uv pip install --python ~/.local/share/workbench-sidebar/bin/python -r ../python-environments/sidebar.txt
+cp -a quickshell ~/.config/
+cp hypr/{autostart,bindings}.lua ~/.config/hypr/
+hyprctl reload
+hyprctl configerrors
+~/.config/quickshell/scripts/start-sidebar
+```
+
+The calendar works without an account. To add events and reminders, keep
+private HTTPS iCal addresses or local ICS paths in
+`~/.config/workbench/calendars.json` as described in
+[`calendar-events.py`](quickshell/scripts/calendar-events.py). Configured feeds
+refresh every 15 minutes in the background, with a 10-minute cache when open.
+Keep that file out of Git. The spectrum uses the PipeWire output monitor
+only while the media panel is open.
+
+To restore the top bar for this session, run `qs kill -p ~/.config/quickshell`
+and `omarchy toggle bar off`. The latter clears Omarchy's `bar-off` flag.
+Remove the sidebar launch line from `hypr/autostart.lua` to keep it off at login.
+
+## Other local settings
 
 `user-dirs.dirs` keeps the standard user directories lowercase, including
 `~/documents`. `codex-desktop/settings.toml` records the matching Codex
@@ -36,8 +75,8 @@ intentionally absent. Optional app wrappers need their corresponding apps.
 
 Super+U opens the power menu. Super+F1–F12 selects workspaces 11–22; adding Shift
 moves the current window there. The bar shows occupied workspaces and the active
-workspace even when it is empty. When the active workspace uses stacked mode,
-up/down controls appear beside the workspace selector for mouse navigation.
+workspace even when it is empty. Stacked workspaces with multiple tiles and
+window groups have up/down controls below the workspace selector.
 
 Obsidian uses XWayland with a 1.25 device scale: native Wayland on this machine's
 1.6 monitor scale renders into only part of the window. Its vault has not been

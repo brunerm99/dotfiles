@@ -103,6 +103,7 @@ function o.toggle_workspace_stack()
     workspace = workspace_selector(workspace),
     layout = next_layout,
   })
+  hl.exec_cmd("qs ipc call workspaces refresh")
 end
 
 -- Screenshot selection stays floating above monocle instead of becoming one
@@ -160,9 +161,11 @@ hl.unbind("SUPER + SHIFT + N")
 o.bind("SUPER + SHIFT + M", "Move workspace to next monitor", hl.dsp.workspace.move({ monitor = "+1" }))
 o.bind("SUPER + SHIFT + N", "Move workspace to previous monitor", hl.dsp.workspace.move({ monitor = "-1" }))
 
--- Open the top-bar calendar instead of a calendar web app.
-hl.unbind("SUPER + SHIFT + C")
-o.bind("SUPER + SHIFT + C", "Calendar", "omarchy-shell marchall.clock toggle")
+-- Keep both calendar shortcuts and the bar toggle on the Workbench sidebar.
+local calendar = "qs ipc call shell toggle time || omarchy-shell marchall.clock toggle"
+o.rebind("SUPER + SHIFT + C", "Calendar", calendar)
+o.rebind("SUPER + CTRL + ALT + D", "Calendar", calendar)
+o.rebind("SUPER + SHIFT + SPACE", "Toggle sidebar", "qs ipc call shell toggleBar || omarchy toggle bar")
 
 -- Remove default social-media and messaging app launch shortcuts.
 hl.unbind("SUPER + SHIFT + X") -- X

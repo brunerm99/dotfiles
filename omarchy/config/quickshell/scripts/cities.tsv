@@ -1,0 +1,187 @@
+# zone<TAB>country<TAB>cities, separated by ";". "City, Area" adds the area to the label shown in search.
+America/New_York	USA	New York, NY;Washington, DC;Boston, MA;Philadelphia, PA;Atlanta, GA;Miami, FL;Orlando, FL;Tampa, FL;Jacksonville, FL;Charlotte, NC;Raleigh, NC;Pittsburgh, PA;Baltimore, MD;Columbus, OH;Cleveland, OH;Cincinnati, OH;Richmond, VA;Buffalo, NY;Hartford, CT;Providence, RI;Newark, NJ;Cambridge, MA;Charleston, SC;Savannah, GA
+America/Detroit	USA	Detroit, MI;Ann Arbor, MI;Grand Rapids, MI
+America/Indiana/Indianapolis	USA	Indianapolis, IN
+America/Kentucky/Louisville	USA	Louisville, KY
+America/Chicago	USA	Chicago, IL;Houston, TX;Dallas, TX;Austin, TX;San Antonio, TX;Fort Worth, TX;Nashville, TN;Memphis, TN;Minneapolis, MN;St. Louis, MO;Kansas City, MO;New Orleans, LA;Milwaukee, WI;Madison, WI;Oklahoma City, OK;Tulsa, OK;Omaha, NE;Des Moines, IA;Little Rock, AR;Birmingham, AL;Huntsville, AL
+America/Denver	USA	Denver, CO;Boulder, CO;Colorado Springs, CO;Fort Collins, CO;Salt Lake City, UT;Albuquerque, NM;Santa Fe, NM;El Paso, TX;Cheyenne, WY;Billings, MT;Bozeman, MT
+America/Boise	USA	Boise, ID
+America/Phoenix	USA	Phoenix, AZ;Tucson, AZ;Scottsdale, AZ
+America/Los_Angeles	USA	Los Angeles, CA;San Francisco, CA;San Diego, CA;San Jose, CA;Sacramento, CA;Oakland, CA;Palo Alto, CA;Mountain View, CA;Seattle, WA;Redmond, WA;Spokane, WA;Portland, OR;Las Vegas, NV;Reno, NV
+America/Anchorage	USA	Anchorage, AK
+Pacific/Honolulu	USA	Honolulu, HI
+America/Toronto	Canada	Toronto;Ottawa;Montreal;Quebec City;Waterloo
+America/Vancouver	Canada	Vancouver;Victoria
+America/Edmonton	Canada	Calgary;Edmonton
+America/Winnipeg	Canada	Winnipeg
+America/Regina	Canada	Regina;Saskatoon
+America/Halifax	Canada	Halifax
+America/St_Johns	Canada	St. John's
+America/Mexico_City	Mexico	Mexico City;Guadalajara;Puebla
+America/Monterrey	Mexico	Monterrey
+America/Tijuana	Mexico	Tijuana
+America/Cancun	Mexico	Cancun
+America/Guatemala	Guatemala	Guatemala City
+America/El_Salvador	El Salvador	San Salvador
+America/Tegucigalpa	Honduras	Tegucigalpa
+America/Managua	Nicaragua	Managua
+America/Costa_Rica	Costa Rica	San Jose
+America/Panama	Panama	Panama City
+America/Havana	Cuba	Havana
+America/Jamaica	Jamaica	Kingston
+America/Santo_Domingo	Dominican Republic	Santo Domingo
+America/Puerto_Rico	Puerto Rico	San Juan
+America/Port_of_Spain	Trinidad and Tobago	Port of Spain
+America/Nassau	Bahamas	Nassau
+America/Bogota	Colombia	Bogota;Medellin;Cali
+America/Lima	Peru	Lima
+America/Guayaquil	Ecuador	Quito;Guayaquil
+America/Caracas	Venezuela	Caracas
+America/La_Paz	Bolivia	La Paz
+America/Santiago	Chile	Santiago;Valparaiso
+America/Argentina/Buenos_Aires	Argentina	Buenos Aires
+America/Argentina/Cordoba	Argentina	Cordoba;Rosario
+America/Montevideo	Uruguay	Montevideo
+America/Asuncion	Paraguay	Asuncion
+America/Sao_Paulo	Brazil	Sao Paulo;Rio de Janeiro;Brasilia;Belo Horizonte;Curitiba;Porto Alegre;Florianopolis
+America/Bahia	Brazil	Salvador
+America/Recife	Brazil	Recife
+America/Fortaleza	Brazil	Fortaleza
+America/Manaus	Brazil	Manaus
+Europe/London	United Kingdom	London;Manchester;Birmingham;Edinburgh;Glasgow;Cardiff;Belfast;Leeds;Liverpool;Bristol;Oxford;Cambridge;Newcastle
+Europe/Dublin	Ireland	Dublin;Cork;Galway
+Europe/Lisbon	Portugal	Lisbon;Porto
+Europe/Madrid	Spain	Madrid;Barcelona;Valencia;Seville;Bilbao;Malaga
+Europe/Paris	France	Paris;Lyon;Marseille;Toulouse;Nice;Bordeaux;Nantes;Strasbourg;Grenoble
+Europe/Brussels	Belgium	Brussels;Antwerp;Ghent
+Europe/Amsterdam	Netherlands	Amsterdam;Rotterdam;The Hague;Utrecht;Eindhoven
+Europe/Luxembourg	Luxembourg	Luxembourg
+Europe/Berlin	Germany	Berlin;Munich;Hamburg;Frankfurt;Cologne;Stuttgart;Dusseldorf;Dresden;Leipzig;Nuremberg;Hanover;Bremen;Bonn;Karlsruhe;Heidelberg;Dortmund
+Europe/Zurich	Switzerland	Zurich;Geneva;Basel;Bern;Lausanne
+Europe/Vienna	Austria	Vienna;Salzburg;Graz;Innsbruck
+Europe/Rome	Italy	Rome;Milan;Naples;Turin;Florence;Venice;Bologna
+Europe/Copenhagen	Denmark	Copenhagen;Aarhus
+Europe/Stockholm	Sweden	Stockholm;Gothenburg;Malmo
+Europe/Oslo	Norway	Oslo;Bergen;Trondheim
+Europe/Helsinki	Finland	Helsinki;Tampere;Espoo
+Atlantic/Reykjavik	Iceland	Reykjavik
+Europe/Warsaw	Poland	Warsaw;Krakow;Wroclaw;Gdansk;Poznan
+Europe/Prague	Czechia	Prague;Brno
+Europe/Bratislava	Slovakia	Bratislava
+Europe/Budapest	Hungary	Budapest
+Europe/Bucharest	Romania	Bucharest;Cluj-Napoca
+Europe/Sofia	Bulgaria	Sofia
+Europe/Athens	Greece	Athens;Thessaloniki
+Europe/Istanbul	Turkey	Istanbul;Ankara;Izmir
+Europe/Belgrade	Serbia	Belgrade
+Europe/Zagreb	Croatia	Zagreb;Split
+Europe/Ljubljana	Slovenia	Ljubljana
+Europe/Sarajevo	Bosnia and Herzegovina	Sarajevo
+Europe/Skopje	North Macedonia	Skopje
+Europe/Tirane	Albania	Tirana
+Europe/Podgorica	Montenegro	Podgorica
+Europe/Kyiv	Ukraine	Kyiv;Lviv;Kharkiv;Odesa
+Europe/Minsk	Belarus	Minsk
+Europe/Chisinau	Moldova	Chisinau
+Europe/Vilnius	Lithuania	Vilnius
+Europe/Riga	Latvia	Riga
+Europe/Tallinn	Estonia	Tallinn
+Europe/Malta	Malta	Valletta
+Asia/Nicosia	Cyprus	Nicosia
+Europe/Monaco	Monaco	Monaco
+Europe/Moscow	Russia	Moscow;Saint Petersburg;Kazan;Nizhny Novgorod
+Europe/Kaliningrad	Russia	Kaliningrad
+Europe/Samara	Russia	Samara
+Asia/Yekaterinburg	Russia	Yekaterinburg
+Asia/Omsk	Russia	Omsk
+Asia/Novosibirsk	Russia	Novosibirsk
+Asia/Krasnoyarsk	Russia	Krasnoyarsk
+Asia/Irkutsk	Russia	Irkutsk
+Asia/Vladivostok	Russia	Vladivostok
+Asia/Jerusalem	Israel	Tel Aviv;Jerusalem;Haifa
+Asia/Beirut	Lebanon	Beirut
+Asia/Amman	Jordan	Amman
+Asia/Damascus	Syria	Damascus
+Asia/Baghdad	Iraq	Baghdad
+Asia/Tehran	Iran	Tehran
+Asia/Kuwait	Kuwait	Kuwait City
+Asia/Riyadh	Saudi Arabia	Riyadh;Jeddah;Mecca
+Asia/Qatar	Qatar	Doha
+Asia/Bahrain	Bahrain	Manama
+Asia/Dubai	United Arab Emirates	Dubai;Abu Dhabi
+Asia/Muscat	Oman	Muscat
+Asia/Tbilisi	Georgia	Tbilisi
+Asia/Yerevan	Armenia	Yerevan
+Asia/Baku	Azerbaijan	Baku
+Africa/Cairo	Egypt	Cairo;Alexandria
+Africa/Casablanca	Morocco	Casablanca;Rabat;Marrakesh
+Africa/Algiers	Algeria	Algiers
+Africa/Tunis	Tunisia	Tunis
+Africa/Tripoli	Libya	Tripoli
+Africa/Lagos	Nigeria	Lagos;Abuja
+Africa/Accra	Ghana	Accra
+Africa/Abidjan	Ivory Coast	Abidjan
+Africa/Dakar	Senegal	Dakar
+Africa/Nairobi	Kenya	Nairobi;Mombasa
+Africa/Addis_Ababa	Ethiopia	Addis Ababa
+Africa/Kampala	Uganda	Kampala
+Africa/Dar_es_Salaam	Tanzania	Dar es Salaam
+Africa/Kigali	Rwanda	Kigali
+Africa/Kinshasa	DR Congo	Kinshasa
+Africa/Luanda	Angola	Luanda
+Africa/Johannesburg	South Africa	Johannesburg;Cape Town;Durban;Pretoria
+Africa/Harare	Zimbabwe	Harare
+Africa/Lusaka	Zambia	Lusaka
+Africa/Maputo	Mozambique	Maputo
+Africa/Khartoum	Sudan	Khartoum
+Africa/Windhoek	Namibia	Windhoek
+Africa/Gaborone	Botswana	Gaborone
+Indian/Antananarivo	Madagascar	Antananarivo
+Indian/Mauritius	Mauritius	Port Louis
+Asia/Kolkata	India	Mumbai;Delhi;New Delhi;Bengaluru;Bangalore;Hyderabad;Chennai;Kolkata;Pune;Ahmedabad;Jaipur;Kochi;Gurugram;Noida;Chandigarh;Lucknow
+Asia/Karachi	Pakistan	Karachi;Lahore;Islamabad
+Asia/Dhaka	Bangladesh	Dhaka;Chittagong
+Asia/Colombo	Sri Lanka	Colombo
+Asia/Kathmandu	Nepal	Kathmandu
+Asia/Kabul	Afghanistan	Kabul
+Asia/Thimphu	Bhutan	Thimphu
+Indian/Maldives	Maldives	Male
+Asia/Tashkent	Uzbekistan	Tashkent
+Asia/Almaty	Kazakhstan	Almaty;Astana
+Asia/Bishkek	Kyrgyzstan	Bishkek
+Asia/Dushanbe	Tajikistan	Dushanbe
+Asia/Ashgabat	Turkmenistan	Ashgabat
+Asia/Ulaanbaatar	Mongolia	Ulaanbaatar
+Asia/Shanghai	China	Beijing;Shanghai;Shenzhen;Guangzhou;Chengdu;Hangzhou;Wuhan;Xi'an;Nanjing;Chongqing;Tianjin;Suzhou
+Asia/Hong_Kong	Hong Kong	Hong Kong
+Asia/Macau	Macau	Macau
+Asia/Taipei	Taiwan	Taipei;Kaohsiung;Hsinchu;Taichung
+Asia/Tokyo	Japan	Tokyo;Osaka;Kyoto;Yokohama;Nagoya;Sapporo;Fukuoka;Kobe
+Asia/Seoul	South Korea	Seoul;Busan;Incheon
+Asia/Pyongyang	North Korea	Pyongyang
+Asia/Singapore	Singapore	Singapore
+Asia/Kuala_Lumpur	Malaysia	Kuala Lumpur;Penang;Johor Bahru
+Asia/Jakarta	Indonesia	Jakarta;Bandung;Surabaya
+Asia/Makassar	Indonesia	Bali;Denpasar;Makassar
+Asia/Bangkok	Thailand	Bangkok;Chiang Mai;Phuket
+Asia/Ho_Chi_Minh	Vietnam	Ho Chi Minh City;Hanoi;Da Nang
+Asia/Manila	Philippines	Manila;Cebu;Davao
+Asia/Phnom_Penh	Cambodia	Phnom Penh
+Asia/Vientiane	Laos	Vientiane
+Asia/Yangon	Myanmar	Yangon
+Asia/Brunei	Brunei	Bandar Seri Begawan
+Australia/Sydney	Australia	Sydney;Canberra;Newcastle
+Australia/Melbourne	Australia	Melbourne
+Australia/Brisbane	Australia	Brisbane;Gold Coast
+Australia/Perth	Australia	Perth
+Australia/Adelaide	Australia	Adelaide
+Australia/Hobart	Australia	Hobart
+Australia/Darwin	Australia	Darwin
+Pacific/Auckland	New Zealand	Auckland;Wellington;Christchurch
+Pacific/Fiji	Fiji	Suva
+Pacific/Port_Moresby	Papua New Guinea	Port Moresby
+Pacific/Noumea	New Caledonia	Noumea
+Pacific/Tahiti	French Polynesia	Papeete
+Pacific/Apia	Samoa	Apia
+Pacific/Guam	Guam	Hagatna
+Pacific/Tongatapu	Tonga	Nuku'alofa

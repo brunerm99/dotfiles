@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Keep Omarchy's services running. "bar on" sets the bar-off flag.
+config="$HOME/.config/quickshell"
+mkdir -p "$HOME/.config/workbench"
+
+# Daemon mode can return success on a QML error. Check the sidebar's IPC
+# endpoint before hiding the fallback bar. Retry once if a previous instance
+# was still exiting when the no-duplicate check ran.
+for attempt in 1 2; do
+    QS_NO_RELOAD_POPUP=1 qs -n -d -p "$config" || break
+    for probe in {1..6}; do
+        sleep 0.15
+        if [[ $(timeout 1 qs ipc -p "$config" call shell ping 2>/dev/null) == ok ]]; then
+            exec omarchy toggle bar on
+        fi
+    done
+done
+omarchy toggle bar off
+exit 1
