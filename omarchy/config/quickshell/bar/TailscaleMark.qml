@@ -13,14 +13,14 @@ Item {
     readonly property var lit: [0.2, 0.2, 0.2, 1, 1, 1, 0.2, 1, 0.2]
 
     implicitWidth: Theme.barWidth
-    implicitHeight: Theme.slot
+    implicitHeight: Theme.barRowHeight
 
     StateLayer {
         id: touch
 
         anchors.centerIn: parent
         width: Theme.slot
-        height: Theme.slot
+        height: root.height
         acceptedButtons: Qt.LeftButton
         onContainsMouseChanged: {
             if (containsMouse)

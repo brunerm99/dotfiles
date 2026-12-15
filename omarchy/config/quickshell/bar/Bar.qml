@@ -63,7 +63,7 @@ Item {
         spacing: 6
 
         WorkspaceList {
-            maxHeight: Math.max(28, status.y - dateTime.height - workspaces.y - groupNav.height - 22)
+            maxHeight: Math.max(28, dateTime.y - workspaces.y - groupNav.height - workspaces.spacing - 8)
             ctx: root.ctx
         }
 
@@ -73,11 +73,11 @@ Item {
         }
     }
 
-    // The date and time, with the world clock under it. Centred on the bar,
-    // unless the workspaces or the status icons need the room.
+    // Centre the calendar itself. The globe hangs below it, and the workspace
+    // list scrolls above it. Leave room for status controls on short screens.
     Column {
         id: dateTime
-        y: Math.round(Math.max(workspaces.y + workspaces.height + 8, Math.min(status.y - height - 8, (root.height - height) / 2)))
+        y: Math.round(Math.min((root.height - clock.height) / 2, status.y - height - 4))
         width: parent.width
         spacing: 2
 
@@ -103,7 +103,6 @@ Item {
         anchors.bottom: parent.bottom
         anchors.bottomMargin: Theme.border + 6
         width: parent.width
-        spacing: 1
 
         MediaStrip {
             id: media

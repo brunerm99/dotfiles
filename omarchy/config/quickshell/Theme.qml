@@ -36,6 +36,7 @@ Singleton {
     readonly property int border: 8
     readonly property int rounding: 18
     readonly property int slot: 30
+    readonly property int barRowHeight: 22
     readonly property int iconSize: 14
 
     // Material 3 motion: spatial curves overshoot a little, effect curves do not.

@@ -18,14 +18,14 @@ Item {
     signal scrolled(int steps)
 
     implicitWidth: Theme.barWidth
-    implicitHeight: Theme.slot
+    implicitHeight: Theme.barRowHeight
 
     StateLayer {
         id: touch
 
         anchors.centerIn: parent
         width: Theme.slot
-        height: Theme.slot
+        height: root.height
 
         onContainsMouseChanged: {
             if (containsMouse)
