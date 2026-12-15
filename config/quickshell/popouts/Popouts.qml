@@ -116,6 +116,7 @@ Item {
                 media: media,
                 notifications: notifications,
                 volume: volume,
+                idle: idle,
                 display: display,
                 system: system,
                 bluetooth: bluetooth,
@@ -161,6 +162,14 @@ Item {
         id: notifications
 
         NotificationsPanel {
+            ctx: root.ctx
+        }
+    }
+
+    Component {
+        id: idle
+
+        IdlePanel {
             ctx: root.ctx
         }
     }

@@ -19,6 +19,8 @@ Column {
     property date picked: Time.today
     // The event whose details show in place of the schedule.
     property var opened: null
+    // The last asking from outside that was answered.
+    property string answered: ""
 
     readonly property date month: new Date(Time.today.getFullYear(), Time.today.getMonth() + monthOffset, 1)
     readonly property int firstDay: Qt.locale().firstDayOfWeek % 7
@@ -63,11 +65,43 @@ Column {
         opened = event;
     }
 
+    // Shows an event asked for from outside, once it is among those loaded.
+    // Each asking is answered once, so a refresh does not reopen the event.
+    function seek() {
+        if (Calendar.wanted === answered)
+            return;
+        const event = Calendar.events.find(each => each.id === Calendar.wanted);
+        if (Calendar.wanted !== "" && !event)
+            return;
+        answered = Calendar.wanted;
+        if (event) {
+            monthOffset = 0;
+            show(event);
+        }
+    }
+
     width: 330
     spacing: 12
 
     onGridStartChanged: Calendar.load(gridStart, Calendar.shift(gridStart, 42))
-    Component.onCompleted: Calendar.load(gridStart, Calendar.shift(gridStart, 42))
+    Component.onCompleted: {
+        Calendar.load(gridStart, Calendar.shift(gridStart, 42));
+        seek();
+    }
+    // Closed, only the days around today stay loaded.
+    Component.onDestruction: Calendar.asked = null
+
+    Connections {
+        target: Calendar
+
+        function onWantedChanged() {
+            root.seek();
+        }
+
+        function onEventsChanged() {
+            root.seek();
+        }
+    }
 
     Timer {
         interval: 300000
@@ -163,6 +197,7 @@ Column {
             anchors.rightMargin: 8
             anchors.verticalCenter: parent.verticalCenter
             elide: Text.ElideRight
+            textFormat: Text.PlainText
             text: Calendar.next?.title ?? ""
             color: Theme.foreground
             font.family: Theme.serif
@@ -385,6 +420,7 @@ Column {
             active: root.opened !== null
 
             sourceComponent: EventInfo {
+                ctx: root.ctx
                 event: root.opened
                 onClosed: root.opened = null
             }

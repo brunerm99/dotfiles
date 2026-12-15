@@ -133,7 +133,7 @@ Item {
 
                     Icon {
                         anchors.fill: parent
-                        glyph: "\u{f009a}"
+                        glyph: root.notification.hints["x-workbench-event"] ? "\u{f00f0}" : "\u{f009a}"
                         size: 17
                         color: root.tone
                     }

@@ -120,6 +120,7 @@ Item {
                     anchors.rightMargin: 8
                     verticalAlignment: Text.AlignVCenter
                     elide: Text.ElideRight
+                    textFormat: Text.PlainText
                     text: chip.modelData.title
                     color: Theme.foreground
                     font.family: Theme.serif
@@ -219,6 +220,7 @@ Item {
                     y: Math.min(2, Math.round((block.height - height) / 2) - 1)
                     width: block.width - x - (beside.visible ? beside.width + 12 : 4)
                     elide: Text.ElideRight
+                    textFormat: Text.PlainText
                     text: block.modelData.event.title
                     color: Theme.foreground
                     font.family: Theme.serif

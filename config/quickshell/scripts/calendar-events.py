@@ -185,12 +185,16 @@ def events(source, calendar, slot, low, high):
                 continue
             uid = first(event, "UID")[1]
             override = bool(first(event, "RECURRENCE-ID")[1])
+            repeats = override or "RRULE" in event or "RDATE" in event
             for when in ([start] if override else occurrences(event, start, span, low, high)):
                 if not override and (uid, stamp(when)) in replaced:
                     continue
                 until = when + span
                 item = {
                     "id": uid + "|" + stamp(when),
+                    # What every occurrence of a repeating event has in common.
+                    "series": uid,
+                    "repeats": repeats,
                     "title": text(first(event, "SUMMARY")[1]) or "(No title)",
                     "location": text(first(event, "LOCATION")[1]),
                     "description": text(first(event, "DESCRIPTION")[1])[:2000],

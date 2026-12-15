@@ -63,6 +63,12 @@ QtObject {
             pinned = true;
     }
 
+    // Lets go of a pin without closing: the popout is back to staying only
+    // while the pointer is on it or its icon.
+    function unpin() {
+        pinned = false;
+    }
+
     function close() {
         pinned = false;
         current = "";

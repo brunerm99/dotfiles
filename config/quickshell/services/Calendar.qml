@@ -5,8 +5,8 @@ import Quickshell
 import Quickshell.Io
 import qs
 
-// Events from the user's calendars. Nothing is fetched until the calendar
-// popout asks for a range of days, and again when it asks to refresh.
+// Events from the user's calendars. The days around today are kept loaded, for
+// the next-event note and for reminders; the calendar popout asks for more.
 Singleton {
     id: root
 
@@ -16,7 +16,12 @@ Singleton {
     // False while calendars.json lists no calendar.
     property bool configured: true
     property string error: ""
-    property var range: null
+    // The days the calendar popout shows, while it is open.
+    property var asked: null
+    // The id of an event for the popout to show, as a click on its reminder
+    // asks. It stands for a moment: long enough for the popout to open, on
+    // every screen that opens one.
+    property string wanted: ""
 
     // The next event still to start, if it starts within a day.
     readonly property var next: {
@@ -32,18 +37,31 @@ Singleton {
         return new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
     }
 
-    // Loads the days from one date up to, not including, another. Today and
-    // tomorrow always come along, for the next-event note.
+    // Loads the days from one date up to, not including, another.
     function load(from, to) {
-        const low = Math.min(from.getTime(), shift(Time.today, -1).getTime());
-        const high = Math.max(to.getTime(), shift(Time.today, 3).getTime());
-        range = [new Date(low), new Date(high)];
+        asked = [from, to];
         refresh();
     }
 
+    // Yesterday to the day after tomorrow always come along.
     function refresh() {
-        if (range)
-            helper.exec([Quickshell.shellDir + "/scripts/calendar-events.py", iso(range[0]), iso(range[1])]);
+        const low = Math.min(asked ? asked[0].getTime() : Infinity, shift(Time.today, -1).getTime());
+        const high = Math.max(asked ? asked[1].getTime() : 0, shift(Time.today, 3).getTime());
+        helper.exec([Quickshell.shellDir + "/scripts/calendar-events.py", iso(new Date(low)), iso(new Date(high))]);
+    }
+
+    // Opens the calendar popout on one event.
+    function reveal(id) {
+        wanted = id;
+        forget.restart();
+        Shell.show("time");
+    }
+
+    Timer {
+        id: forget
+
+        interval: 2000
+        onTriggered: root.wanted = ""
     }
 
     // The events that touch one day.
@@ -61,6 +79,16 @@ Singleton {
     // Opens Google Calendar: on the event's own page if it gave one, or else on its day.
     function web(date, link) {
         Quickshell.execDetached(["xdg-open", link || "https://calendar.google.com/calendar/r/day/" + Qt.formatDate(date, "yyyy/M/d")]);
+    }
+
+    // In the background the helper downloads at most this often; with the
+    // popout open, it is asked more often and its own cache sets the pace.
+    Timer {
+        interval: 900000
+        running: true
+        repeat: true
+        triggeredOnStart: true
+        onTriggered: root.refresh()
     }
 
     // The helper answers at once from its cache, and again if it had to download.

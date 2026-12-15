@@ -86,6 +86,14 @@ Scope {
                     ctx.toggle(name, item);
             }
 
+            function onShow(name) {
+                if (Hyprland.focusedMonitor && Hyprland.focusedMonitor.name !== root.modelData.name)
+                    return;
+                const item = bar.anchorFor(name);
+                if (item && !(ctx.pinned && ctx.current === name))
+                    ctx.toggle(name, item);
+            }
+
             function onDismiss() {
                 ctx.close();
             }

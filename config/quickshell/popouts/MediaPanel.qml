@@ -8,7 +8,7 @@ import qs
 import qs.components
 import qs.services
 
-// The track that is playing, with a seek bar and the transport buttons.
+// The track that is playing: its spectrum, a seek bar and the transport buttons.
 Column {
     id: root
 
@@ -76,6 +76,10 @@ Column {
         function onTrackTitleChanged() {
             ask.running = true;
         }
+    }
+
+    Spectrum {
+        width: parent.width
     }
 
     Row {

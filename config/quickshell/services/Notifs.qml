@@ -34,7 +34,14 @@ Singleton {
 
     // What a click on a notification does: whatever its sender made the default.
     // Invoking an action also dismisses the notification, unless it is resident.
+    // One of the shell's own event reminders opens its event in the calendar.
     function activate(entry) {
+        const event = entry.notification.hints["x-workbench-event"];
+        if (event) {
+            Calendar.reveal(event);
+            entry.notification.dismiss();
+            return true;
+        }
         const action = entry.notification.actions.find(each => each.identifier === "default");
         action?.invoke();
         return action !== undefined;

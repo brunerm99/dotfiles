@@ -39,8 +39,13 @@ hl.monitor({
 
 local terminal    = "ghostty"
 local fileManager = "nemo"
-local menu        = "wofi --show drun"
-local sym         = "/home/marchall/documents/sym/symbol-picker.sh"
+-- The launcher, symbol picker, power menu and clipboard history are the shell's
+-- keyboard menus. Each but the last, which the shell alone keeps, falls back to
+-- its wofi version when the shell is not running.
+local menu        = "qs ipc call shell menu launcher || wofi --show drun"
+local sym         = "qs ipc call shell menu symbols || /home/marchall/documents/sym/symbol-picker.sh"
+local power       = "qs ipc call shell menu power || /home/marchall/documents/small-scripts/power"
+local clipboard   = "qs ipc call shell menu clipboard"
 
 -------------------
 ---- AUTOSTART ----
@@ -330,14 +335,39 @@ function workbench.toggleWorkspaceStack()
     hl.exec_cmd("qs ipc call workspaces refresh; pkill -RTMIN+9 waybar")
 end
 
+-- Whether a workspace has tiled windows that are not in a group.
+local function tiledOutside(workspace, group)
+    for _, window in ipairs(hl.get_workspace_windows(workspace)) do
+        if not window.floating and window.group ~= group then
+            return true
+        end
+    end
+    return false
+end
+
+-- Up and down go through what is stacked where the focus is: a stacked
+-- workspace's windows, or a group's. A stack may hold a group, which it counts
+-- as one window; a group that is all it holds would leave it nothing to go
+-- through. So a group's windows come first, and past its last the group is
+-- wound back to its other end and the stack goes on to its next window.
 function workbench.cycleStackOrGroup(direction)
+    local forward = direction == "next"
     local workspace = activeWorkspace()
-    if workspace and workspace.tiled_layout == "monocle" then
-        hl.dispatch(hl.dsp.layout(direction == "next" and "cyclenext" or "cycleprev"))
-    elseif direction == "next" then
-        hl.dispatch(hl.dsp.group.next())
-    else
-        hl.dispatch(hl.dsp.group.prev())
+    local stacked = workspace and workspace.tiled_layout == "monocle"
+    local window = hl.get_active_window()
+    local group = window and window.group
+    local grouped = group ~= nil and group.size > 1
+
+    -- At the group's last window, with more of the stack beyond it.
+    local leaving = grouped and stacked
+        and group.current_index == (forward and group.size or 1)
+        and tiledOutside(workspace, group)
+
+    if not stacked or grouped then
+        hl.dispatch(forward and hl.dsp.group.next() or hl.dsp.group.prev())
+    end
+    if stacked and (not grouped or leaving) then
+        hl.dispatch(hl.dsp.layout(forward and "cyclenext" or "cycleprev"))
     end
 end
 
@@ -349,11 +379,12 @@ hl.bind(mainMod .. " + I", hl.dsp.exec_cmd("flameshot gui"))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + O", hl.dsp.exec_cmd(sym))
-hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
+-- P was pseudotiling, not wanted for now: hl.dsp.window.pseudo()
+hl.bind(mainMod .. " + P", hl.dsp.exec_cmd(clipboard))
 hl.bind(mainMod .. " + Z", hl.dsp.layout("togglesplit"))
 hl.bind(mainMod .. " + T", hl.dsp.group.toggle())
 hl.bind(mainMod .. " + space", workbench.toggleWorkspaceStack)
-hl.bind(mainMod .. " + U", hl.dsp.exec_cmd("/home/marchall/documents/small-scripts/power"))
+hl.bind(mainMod .. " + U", hl.dsp.exec_cmd(power))
 hl.bind(mainMod .. " + F3", hl.dsp.exec_cmd("pavucontrol -t 3"))
 
 -- Move focus with mainMod + vim keys.
@@ -599,6 +630,14 @@ hl.layer_rule({
 hl.layer_rule({
     name = "workbench-shell-blur",
     match = { namespace = "^workbench-shell$" },
+    blur = true,
+    ignore_alpha = 0.5,
+})
+
+-- The shell's keyboard menus dim the whole screen; blur only behind the card.
+hl.layer_rule({
+    name = "workbench-menu-blur",
+    match = { namespace = "^workbench-menu$" },
     blur = true,
     ignore_alpha = 0.5,
 })

@@ -34,6 +34,7 @@ Item {
                 media: media,
                 notifications: bell,
                 volume: volumeButton,
+                idle: caffeineButton,
                 display: displayButton,
                 system: systemButton,
                 bluetooth: bluetoothButton,
@@ -137,8 +138,12 @@ Item {
             }
         }
 
+        // Click to keep the desk awake; what idling does is in the popout.
         BarButton {
+            id: caffeineButton
+
             ctx: root.ctx
+            popout: "idle"
             glyph: Caffeine.on ? "\u{f0176}" : "\u{f06ca}"
             color: Caffeine.on ? Theme.accent : Theme.foreground
             onClicked: Caffeine.toggle()
